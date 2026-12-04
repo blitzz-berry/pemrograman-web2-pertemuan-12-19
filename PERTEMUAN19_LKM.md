@@ -5,7 +5,7 @@
 | Nama / NIM | Alief Ilham Ramadhimas / 231011402317 |
 | Kelas | 07tplp013 |
 | Proyek | Aplikasi Laravel `project-coba2` |
-| Repository | https://github.com/blitzz-berry/pemrograman-web2-pertemuan-12-19 (privat) |
+| Repository | https://github.com/blitzz-berry/pemrograman-web2-pertemuan-12-19 (publik) |
 | Audit Blade | Tidak ditemukan `{!! !!}`; keluaran memakai `{{ }}`. Tidak ada input URL bebas pada `href`. |
 | Uji XSS 1 | `<script>alert('XSS')</script>` tampil sebagai teks; tidak ada elemen script atau dialog. |
 | Uji XSS 2 | `<img src=x onerror=alert(1)>` tampil sebagai teks; tidak ada elemen img atau eksekusi handler. |
