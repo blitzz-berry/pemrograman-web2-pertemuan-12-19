@@ -20,9 +20,9 @@ class LaboratoriumController extends Controller
         return view('lab_detail', ['lab' => $lab]);
     }
 
-    public function statusLab(?string $status = null)
+    public function statusLab(string $status = 'Tersedia')
     {
-        if ($status === null || strtolower($status) === 'semua') {
+        if (strtolower($status) === 'semua') {
             return $this->tampilkan(Laboratorium::ambilSemuaLab());
         }
 
