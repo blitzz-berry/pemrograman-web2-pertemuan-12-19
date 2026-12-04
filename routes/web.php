@@ -103,7 +103,7 @@ Route::prefix('klinik')->group(function () {
         'kepalaKlinik' => 'Belum ditentukan dalam soal',
     ]));
     Route::get('/layanan', fn () => view('klinik_layanan'));
-    Route::get('/poli/{nama_poli?}', fn ($nama_poli = null) => 'Anda sedang melihat jadwal dan layanan untuk: Poli ' . ($nama_poli ?: 'Umum (Default)'));
+    Route::get('/poli/{nama_poli?}', fn ($nama_poli = null) => 'Anda sedang melihat jadwal dan layanan untuk: Poli ' . str_replace('-', ' ', $nama_poli ?: 'Umum (Default)'));
     Route::get('/antrean/{nomor}', fn ($nomor) => "Nomor Antrean Anda adalah: {$nomor}. Silakan menunggu panggilan di ruang tunggu.")->where('nomor', '[0-9]+');
     Route::get('/kontak', fn () => view('klinik_kontak'));
 });
