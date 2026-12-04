@@ -14,7 +14,7 @@
 | Uji SQLi | `' OR '1'='1` dan `' UNION SELECT 1,2,3 --` diperiksa lewat feature test; input diperlakukan sebagai nilai pencarian. |
 | Proteksi tambahan | Form POST memakai `@csrf`; model Eloquent memiliki `$fillable`; `http_only` session aktif. |
 | Hasil pengujian | 14 test lulus, 39 assertion; migration lab sukses pada SQLite lokal. |
-| Commit / push | Implementasi awal sudah dipush; commit LKM dan bukti browser menyusul. |
+| Commit / push | Commit implementasi `68cae25` dan commit LKM/bukti `30e8108` sudah dipush ke branch `main`. |
 
 ## Catatan
 
