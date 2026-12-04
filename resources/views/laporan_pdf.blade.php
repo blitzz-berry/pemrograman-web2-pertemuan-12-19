@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>
+body{font:12px DejaVu Sans,Arial,sans-serif;color:#222}.header{text-align:center;border-bottom:3px double #222;padding-bottom:10px}.header h2{margin:0 0 5px;text-transform:uppercase}.meta{margin:18px 0}.meta td{padding:3px 10px 3px 0}table.data{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:7px}th{background:#e8eef1}.right{text-align:right}.total{font-weight:bold}.signature{width:100%;margin-top:45px}.signature td{width:50%;border:0;text-align:center}.space{height:65px}
+</style></head><body>
+<header class="header"><h2>Himpunan Mahasiswa Teknik Informatika</h2><div>Laporan Rekapitulasi Keuangan & Transaksi Kas</div><small>Dokumen laporan kas</small></header>
+<table class="meta"><tr><td>Filter kategori:</td><td>{{ $kategori_aktif }}</td><td>Tanggal cetak:</td><td>{{ $tanggal_cetak }}</td></tr><tr><td>Jumlah transaksi:</td><td>{{ count($transaksi) }}</td></tr></table>
+<table class="data"><thead><tr><th>No</th><th>Kode</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Nominal (Rp)</th></tr></thead><tbody>
+@foreach($transaksi as $i=>$row)<tr><td>{{ $i+1 }}</td><td>{{ $row['kode'] }}</td><td>{{ $row['tanggal'] }}</td><td>{{ $row['keterangan'] }}</td><td>{{ $row['kategori'] }}</td><td class="right">{{ number_format($row['nominal'],0,',','.') }}</td></tr>@endforeach
+<tr class="total"><td colspan="5" class="right">Total pemasukan</td><td class="right">{{ number_format($rekap['total_masuk'],0,',','.') }}</td></tr><tr class="total"><td colspan="5" class="right">Total pengeluaran</td><td class="right">{{ number_format($rekap['total_keluar'],0,',','.') }}</td></tr><tr class="total"><td colspan="5" class="right">Saldo akhir</td><td class="right">{{ number_format($rekap['saldo_akhir'],0,',','.') }}</td></tr>
+</tbody></table><table class="signature"><tr><td>Mengetahui, Ketua Himpunan<div class="space"></div>(________________)</td><td>Tanggal {{ $tanggal_cetak }}, Bendahara<div class="space"></div>(________________)</td></tr></table>
+</body></html>

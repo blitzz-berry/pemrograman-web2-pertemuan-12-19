@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan Kas</title>
+<style>
+body{font:15px Arial,sans-serif;margin:24px;color:#202a34}main{max-width:1000px;margin:auto}h1{font-size:24px}form,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;gap:12px;margin:18px 0}button,a,select{font:inherit;padding:8px 10px}a{color:#075b83}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid #aeb9c2;text-align:left}th{background:#e8eef1}.amount{text-align:right}.summary{margin-top:16px;line-height:1.8}@media print{.no-print{display:none!important}body{margin:0}main{max-width:none}}
+</style></head><body><main>
+<h1>Laporan Kas Himpunan Mahasiswa</h1><p>Kategori: {{ $kategori_aktif }}</p>
+<section class="toolbar no-print"><form method="get" action="{{ url('/laporan') }}"><label for="kategori">Filter kategori</label><select id="kategori" name="kategori"><option @selected($kategori_aktif==='Semua')>Semua</option><option @selected($kategori_aktif==='Pemasukan')>Pemasukan</option><option @selected($kategori_aktif==='Pengeluaran')>Pengeluaran</option></select><button>Filter</button></form>
+<nav class="actions"><a href="{{ url('/laporan/pdf') }}?kategori={{ urlencode($kategori_aktif) }}&mode=stream">Preview PDF</a><a href="{{ url('/laporan/pdf') }}?kategori={{ urlencode($kategori_aktif) }}">Unduh PDF</a><a href="{{ url('/laporan/csv') }}?kategori={{ urlencode($kategori_aktif) }}">Export CSV</a><button type="button" onclick="window.print()">Cetak</button></nav></section>
+<table><thead><tr><th>No</th><th>Kode</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="amount">Nominal (Rp)</th></tr></thead><tbody>
+@forelse($transaksi as $i=>$row)<tr><td>{{ $i+1 }}</td><td>{{ $row['kode'] }}</td><td>{{ $row['tanggal'] }}</td><td>{{ $row['keterangan'] }}</td><td>{{ $row['kategori'] }}</td><td class="amount">{{ number_format($row['nominal'],0,',','.') }}</td></tr>@empty<tr><td colspan="6">Tidak ada transaksi.</td></tr>@endforelse
+</tbody></table><section class="summary"><div>Total pemasukan: Rp {{ number_format($rekap['total_masuk'],0,',','.') }}</div><div>Total pengeluaran: Rp {{ number_format($rekap['total_keluar'],0,',','.') }}</div><strong>Saldo akhir: Rp {{ number_format($rekap['saldo_akhir'],0,',','.') }}</strong></section>
+</main></body></html>
