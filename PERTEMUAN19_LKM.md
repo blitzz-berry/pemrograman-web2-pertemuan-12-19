@@ -3,7 +3,7 @@
 | Isian | Hasil |
 |---|---|
 | Nama / NIM | Alief Ilham Ramadhimas / 231011402317 |
-| Kelas | Belum diberikan |
+| Kelas | 07tplp013 |
 | Proyek | Aplikasi Laravel `project-coba2` |
 | Repository | https://github.com/blitzz-berry/pemrograman-web2-pertemuan-12-19 (privat) |
 | Audit Blade | Tidak ditemukan `{!! !!}`; keluaran memakai `{{ }}`. Tidak ada input URL bebas pada `href`. |
