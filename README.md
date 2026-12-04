@@ -28,3 +28,7 @@ Buka `http://127.0.0.1:8000`. Untuk menjalankan pengujian: `php artisan test`.
 - `/lab-keamanan`
 
 Contoh request API dan hasil audit keamanan ada di `PERTEMUAN19_LKM.md`.
+
+## Bukti Pertemuan 18
+
+Screenshot Terminal berisi hasil push, status branch, dan riwayat merge ada di [git.png](git.png).
