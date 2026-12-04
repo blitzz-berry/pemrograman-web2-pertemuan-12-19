@@ -9,7 +9,7 @@
 | Audit Blade | Tidak ditemukan `{!! !!}`; keluaran memakai `{{ }}`. Tidak ada input URL bebas pada `href`. |
 | Uji XSS 1 | `<script>alert('XSS')</script>` tampil sebagai teks; tidak ada elemen script atau dialog. |
 | Uji XSS 2 | `<img src=x onerror=alert(1)>` tampil sebagai teks; tidak ada elemen img atau eksekusi handler. |
-| Bukti browser | [bukti-browser-xss.png](bukti-browser-xss.png); console browser 0 error dan 0 warning. |
+| Bukti browser | [PERTEMUAN19_XSS_Browser.png](PERTEMUAN19_XSS_Browser.png); console browser 0 error dan 0 warning. |
 | Audit SQLi | Pencarian memakai Eloquent binding, validasi input, dan whitelist kolom urut. Tidak ditemukan `DB::select`, `whereRaw`, atau `orderByRaw` pada controller. |
 | Uji SQLi | `' OR '1'='1` dan `' UNION SELECT 1,2,3 --` diperiksa lewat feature test; input diperlakukan sebagai nilai pencarian. |
 | Proteksi tambahan | Form POST memakai `@csrf`; model Eloquent memiliki `$fillable`; `http_only` session aktif. |
